@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #667eea;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 300px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      h1 {
+        text-align: center;
+        margin: 0 0 20px 0;
+      }
+      input,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      input {
+        border: 2px solid #ddd;
+      }
+      button {
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        margin: 15px 0;
+      }
+      .buttons button {
+        width: auto;
+        margin: 0;
+      }
+      .add {
+        background: #48bb78;
+      }
+      .sub {
+        background: #f56565;
+      }
+      .mul {
+        background: #ed8936;
+      }
+      .div {
+        background: #4299e1;
+      }
+      button:hover {
+        opacity: 0.8;
+      }
+      #result {
+        background: #eee;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        color: #667eea;
+      }
+      .error {
+        color: #f56565;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Calculator</h1>
+      <input type="number" id="n1" placeholder="Number 1" step="any" />
+      <input type="number" id="n2" placeholder="Number 2" step="any" />
+      <div class="buttons">
+        <button class="add" onclick="c('+')">+</button>
+        <button class="sub" onclick="c('-')">-</button>
+        <button class="mul" onclick="c('*')">×</button>
+        <button class="div" onclick="c('/')">÷</button>
+      </div>
+      <div id="result">0</div>
+      <div class="error" id="e"></div>
+    </div>
+    <script>
+      function c(o) {
+        const a = parseFloat(document.getElementById("n1").value);
+        const b = parseFloat(document.getElementById("n2").value);
+        document.getElementById("e").textContent = "";
+        if (!a || !b) {
+          document.getElementById("e").textContent = "Enter both numbers";
+          return;
+        }
+        let r;
+        switch (o) {
+          case "+":
+            r = a + b;
+            break;
+          case "-":
+            r = a - b;
+            break;
+          case "*":
+            r = a * b;
+            break;
+          case "/":
+            if (b === 0) {
+              document.getElementById("e").textContent =
+                "Cannot divide by zero";
+              return;
+            }
+            r = a / b;
+            break;
+        }
+        document.getElementById("result").textContent = r.toFixed(2);
+      }
+    </script>
+  </body>
+</html>
